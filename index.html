@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para HITAR, tem que estudar!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-grid-color: #0B1638;
+    --grid-line: rgba(56, 210, 255, 0.08);
+    --surface-card: #15224D;
+    --card-front: #FFFFFF;
+    --text-dark: #0B1638;
+    --text-muted: #475569;
+
+    --c-yellow: #FFD23F;
+    --c-cyan: #38D2FF;
+    --c-pink: #FF3D7F;
+    --c-green: #38E57C;
+    --c-orange: #FF6B1A;
+    --c-purple: #9A4BFF;
+
+    --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-main);
+    background-color: var(--bg-grid-color);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: #FFFFFF;
+    min-height: 100vh;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .container {
+    max-width: 1420px;
+    margin: 0 auto;
+  }
+
+  /* CABEÇALHO */
+  header {
+    text-align: center;
+    margin-bottom: 2.2rem;
+  }
+
+  .main-title-box {
+    display: inline-block;
+    background: var(--c-yellow);
+    color: #0B1638;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 0.7rem 2.4rem;
+    border-radius: 16px;
+    border: 3px solid #0B1638;
+    box-shadow: 6px 6px 0px var(--c-cyan);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    transform: rotate(-1deg);
+  }
+
+  .subtitle {
+    font-size: 0.98rem;
+    color: #D1D8F0;
+    max-width: 70ch;
+    margin: 0 auto;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  /* BARRA DE ABAS E BUSCA */
+  .toolbar {
+    background: var(--surface-card);
+    border: 2px solid rgba(56, 210, 255, 0.22);
+    border-radius: 18px;
+    padding: 0.85rem 1.2rem;
+    margin-bottom: 2.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+  }
+
+  .segmented-tabs {
+    display: flex;
+    background: #0B1638;
+    padding: 0.35rem;
+    border-radius: 12px;
+    gap: 0.35rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .tab-pill {
+    border: none;
+    background: transparent;
+    padding: 0.6rem 1.2rem;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #D1D8F0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .tab-pill:hover {
+    color: #FFFFFF;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .tab-pill.active {
+    background: var(--c-cyan);
+    color: #0B1638;
+    box-shadow: 0 4px 12px rgba(56, 210, 255, 0.3);
+  }
+
+  .tab-count {
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 0.72rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+  }
+
+  .tab-pill.active .tab-count {
+    background: #0B1638;
+    color: #FFFFFF;
+  }
+
+  .search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 320px;
+  }
+
+  .search-field {
+    width: 100%;
+    background: #0B1638;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 0.65rem 1rem 0.65rem 2.6rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    outline: none;
+  }
+
+  .search-field:focus {
+    border-color: var(--c-cyan);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+  }
+
+  /* TÍTULOS DE SEÇÃO */
+  .section-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-title-box {
+    display: inline-block;
+    background: var(--c-cyan);
+    color: #0B1638;
+    font-size: 1.05rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 0.45rem 1.35rem;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 15px rgba(56, 210, 255, 0.25);
+  }
+
+  .section-title-box.grad {
+    background: var(--c-yellow);
+    box-shadow: 0 4px 15px rgba(255, 210, 63, 0.25);
+  }
+
+  .flip-hint {
+    font-size: 0.82rem;
+    color: #D1D8F0;
+    font-weight: 700;
+  }
+
+  /* GRID DE 5 COLUNAS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 1280px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 820px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  /* FLIP CARD 3D */
+  .flip-card {
+    background-color: transparent;
+    height: 275px;
+    perspective: 1000px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card.is-flipped .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    padding: 1.3rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  /* FRENTE DO CARD (CURSO + O QUE SE APRENDE) */
+  .flip-card-front {
+    background: var(--card-front);
+    color: var(--text-dark);
+    border: 3px solid var(--card-accent, var(--c-cyan));
+  }
+
+  .front-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px solid #F1F5F9;
+  }
+
+  .card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--card-tint, #E0F7FF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+  }
+
+  .front-top h3 {
+    font-size: 1.02rem;
+    font-weight: 900;
+    color: #0B1638;
+    line-height: 1.2;
+  }
+
+  .front-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.42;
+    font-weight: 600;
+    margin: auto 0;
+  }
+
+  /* VERSO DO CARD (ONDE ATUAR) */
+  .flip-card-back {
+    background: var(--surface-card);
+    color: #FFFFFF;
+    border: 3px solid var(--card-accent, var(--c-yellow));
+    transform: rotateY(180deg);
+  }
+
+  .back-badge {
+    display: inline-block;
+    background: var(--card-accent, var(--c-yellow));
+    color: #0B1638;
+    font-size: 0.68rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+    margin: 0 auto;
+  }
+
+  .back-course-name {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #D1D8F0;
+    margin-top: 0.45rem;
+  }
+
+  .back-work {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.45;
+    margin: auto 0;
+    padding: 0 0.25rem;
+  }
+
+  /* BOTÃO DE VIRAR NO CANTO INFERIOR (IGUAL À REFERÊNCIA) */
+  .flip-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .flip-badge-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #0B1638;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .flip-card:hover .flip-badge-btn {
+    background: var(--card-accent, var(--c-cyan));
+    color: #0B1638;
+    transform: scale(1.08);
+  }
+
+  .flip-card-back .flip-badge-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #D1D8F0;
+    font-weight: 700;
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    background: var(--surface-card);
+    border: 1px solid rgba(56, 210, 255, 0.2);
+    border-radius: 14px;
+    padding: 1.1rem;
+    font-size: 0.8rem;
+    color: #D1D8F0;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="main-title-box">Para HITAR, tem que estudar!</div>
+    <p class="subtitle">Clique em qualquer cartão para virar e descobrir onde trabalhar em cada área de formação.</p>
+
+    <div class="toolbar">
+      <div class="segmented-tabs">
+        <button class="tab-pill active" id="tab-all" onclick="setFilter('all')">
+          Todos <span class="tab-count">19</span>
+        </button>
+        <button class="tab-pill" id="tab-tec" onclick="setFilter('tecnicos')">
+          Cursos Técnicos <span class="tab-count">9</span>
+        </button>
+        <button class="tab-pill" id="tab-grad" onclick="setFilter('graduacao')">
+          Graduação <span class="tab-count">10</span>
+        </button>
+      </div>
+
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-field" id="searchInput" placeholder="Buscar curso ou atuação..." oninput="applyFilters()">
+      </div>
+    </div>
+  </header>
+
+  <!-- SEÇÃO TÉCNICOS -->
+  <div id="wrapper-tec">
+    <div class="section-header-bar">
+      <div class="section-title-box">Cursos Técnicos</div>
+      <span class="flip-hint">Clique no cartão para virar ↻</span>
+    </div>
+    <div class="cards-grid" id="grid-tec"></div>
+  </div>
+
+  <!-- SEÇÃO GRADUAÇÃO -->
+  <div id="wrapper-grad">
+    <div class="section-header-bar">
+      <div class="section-title-box grad">Graduação</div>
+      <span class="flip-hint">Clique no cartão para virar ↻</span>
+    </div>
+    <div class="cards-grid" id="grid-grad"></div>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    Nenhum curso encontrado com esse termo. Tente pesquisar novamente.
+  </div>
+
+  <footer>
+    Tabela produzida a partir da pesquisa de várias matrizes curriculares, do Catálogo Nacional de Cursos Técnicos e do Manual para Classificação dos Cursos de Graduação e Sequenciais. Consulte a ficha técnica para acessar a lista completa de referências.
+  </footer>
+</div>
+
+<script>
+  const ACCENTS = [
+    { accent: "#38D2FF", tint: "#E0F7FF" },
+    { accent: "#FF6B1A", tint: "#FFF0E6" },
+    { accent: "#FF3D7F", tint: "#FFE6EF" },
+    { accent: "#38E57C", tint: "#E6FBF0" },
+    { accent: "#FFD23F", tint: "#FFF9E0" }
+  ];
+
+  const tecnicos = [
+    { name: "Design Gráfico", desc: "Composição, tipografia, identidade visual, diagramação e arte-final.", work: "Atuação em agências, gráficas e editoras.", icon: "🎨" },
+    { name: "Multimídia", desc: "Roteiro, fotografia, áudio, edição de vídeo e animação.", work: "Atuação em produtoras e agências digitais.", icon: "🎬" },
+    { name: "Processos Fotográficos", desc: "História da fotografia, composição, iluminação, captura e tratamento de imagem.", work: "Atuação em estúdios, eventos e empresas.", icon: "📸" },
+    { name: "Publicidade", desc: "Pesquisa, redação, criação visual, mídia e campanhas.", work: "Atuação em agências e equipes de comunicação.", icon: "📢" },
+    { name: "Rádio e Televisão", desc: "Pauta, roteiro, locução, operação de estúdio e produção de programas.", work: "Atuação em emissoras e produtoras.", icon: "📻" },
+    { name: "Marketing", desc: "Pesquisa de mercado, consumo, marcas, promoção e marketing digital.", work: "Atuação em empresas, agências e no comércio.", icon: "📈" },
+    { name: "Produção de Áudio e Vídeo", desc: "Roteiro, pré-produção, captação de som, captação de imagem e edição.", work: "Atuação em estúdios e produtoras.", icon: "🎥" },
+    { name: "Computação Gráfica", desc: "Ilustração digital, modelagem 3D, texturas, animação e edição de vídeo.", work: "Atuação em estúdios de animação, jogos e vídeo.", icon: "💻" },
+    { name: "Multimeios Didáticos", desc: "Fundamentos da educação, práticas de linguagem, educação a distância, tecnologias educacionais e recursos didáticos.", work: "Atuação em escolas e centros de formação.", icon: "📚" }
+  ];
+
+  const graduacao = [
+    { name: "Jornalismo", desc: "Apuração, reportagem, redação, edição e ética.", work: "Atuação em redações, portais e emissoras.", icon: "📰" },
+    { name: "Produção Editorial", desc: "Preparação de originais, revisão, projeto gráfico, edição digital e mercado editorial.", work: "Atuação em editoras e empresas de conteúdo.", icon: "📖" },
+    { name: "Rádio, TV e Internet", desc: "Linguagem audiovisual, roteiro, captação, edição e produção para plataformas.", work: "Atuação em emissoras, produtoras e plataformas.", icon: "📺" },
+    { name: "Marketing", desc: "Comportamento do consumidor, pesquisa, marcas, estratégias e análise de dados.", work: "Atuação em empresas, agências e consultorias.", icon: "🎯" },
+    { name: "Publicidade e Propaganda", desc: "Pesquisa, planejamento, redação, direção de arte e mídia.", work: "Atuação em agências e equipes de marketing.", icon: "📣" },
+    { name: "Relações Públicas", desc: "Comunicação organizacional, pesquisa de públicos, planejamento, eventos e gestão de crises.", work: "Atuação em empresas, órgãos públicos e assessorias.", icon: "🤝" },
+    { name: "Design Gráfico", desc: "Tipografia, composição, identidade visual, design editorial e interfaces.", work: "Atuação em estúdios, agências e editoras.", icon: "✏️" },
+    { name: "Produção Multimídia", desc: "Design visual, fotografia, áudio, vídeo e interatividade.", work: "Atuação em produtoras e agências digitais.", icon: "🎛️" },
+    { name: "Animação", desc: "Desenho, storyboard, criação de personagens, animação 2D e animação 3D.", work: "Atuação em estúdios de animação, jogos e publicidade.", icon: "👾" },
+    { name: "Cinema e Audiovisual", desc: "Roteiro, direção, fotografia, montagem e som.", work: "Atuação em produtoras, emissoras e festivais.", icon: "🎞️" }
+  ];
+
+  let currentCategory = 'all';
+
+  function buildFlipCards(list, containerId, offset) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = list.map((item, idx) => {
+      const style = ACCENTS[(idx + offset) % ACCENTS.length];
+      return `
+        <div class="flip-card" style="--card-accent: ${style.accent}; --card-tint: ${style.tint};" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <!-- FRENTE -->
+            <div class="flip-card-front">
+              <div class="front-top">
+                <div class="card-icon">${item.icon}</div>
+                <h3>${item.name}</h3>
+              </div>
+              <p class="front-desc">${item.desc}</p>
+              <div class="flip-footer">
+                <span class="flip-badge-btn" title="Virar cartão">↻</span>
+              </div>
+            </div>
+
+            <!-- VERSO -->
+            <div class="flip-card-back">
+              <div>
+                <span class="back-badge">Onde atuar</span>
+                <div class="back-course-name">${item.name}</div>
+              </div>
+              <p class="back-work">${item.work}</p>
+              <div class="flip-footer">
+                <span class="flip-badge-btn" title="Voltar">↺</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function setFilter(cat) {
+    currentCategory = cat;
+    document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+    document.getElementById(`tab-${cat === 'tecnicos' ? 'tec' : cat === 'graduacao' ? 'grad' : 'all'}`).classList.add('active');
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    const filteredTec = tecnicos.filter(i =>
+      i.name.toLowerCase().includes(query) ||
+      i.desc.toLowerCase().includes(query) ||
+      i.work.toLowerCase().includes(query)
+    );
+
+    const filteredGrad = graduacao.filter(i =>
+      i.name.toLowerCase().includes(query) ||
+      i.desc.toLowerCase().includes(query) ||
+      i.work.toLowerCase().includes(query)
+    );
+
+    buildFlipCards(filteredTec, 'grid-tec', 0);
+    buildFlipCards(filteredGrad, 'grid-grad', 2);
+
+    const showTec = (currentCategory === 'all' || currentCategory === 'tecnicos') && filteredTec.length > 0;
+    const showGrad = (currentCategory === 'all' || currentCategory === 'graduacao') && filteredGrad.length > 0;
+
+    document.getElementById('wrapper-tec').style.display = showTec ? 'block' : 'none';
+    document.getElementById('wrapper-grad').style.display = showGrad ? 'block' : 'none';
+    document.getElementById('emptyState').style.display = (!showTec && !showGrad) ? 'block' : 'none';
+  }
+
+  applyFilters();
+</script>
+</body>
+</html>
